@@ -14,9 +14,9 @@ JAX/
 │   ├── train_fixed.py          # Fixed-support evaluation and training
 │   └── train_schur.py          # Variable-support Schur-complement evaluation and training
 ├── Nonlinear_Shell_3D/
-│   ├── model.py                # 3D finite-deformation MIKA & single-pass nonlinear Schur-MIKA
-│   ├── train_fixed.py          # Fixed-support nonlinear shell evaluation and training
-│   └── train_schur.py          # Variable-support nonlinear Schur shell evaluation and training
+│   ├── model.py                # 3D finite-deformation half-cylinder MIKA & single-pass nonlinear Schur-MIKA
+│   ├── train_fixed.py          # Fixed-support nonlinear half-cylinder evaluation and training
+│   └── train_schur.py          # Variable-support nonlinear Schur half-cylinder evaluation and training
 ├── Brittle_Fracture_2D/
 │   ├── model.py                # Action-conditioned 2D dual-manifold Ricker damage operator
 │   └── train.py                # Crack-trajectory evaluation and training
@@ -24,9 +24,9 @@ JAX/
 │   ├── model.py                # Dual-manifold trial + MLS return + single-manifold eigenstrain operator
 │   └── train.py                # 20-step closed-loop elastoplastic rollout evaluation and training
 ├── Hyperelastic_Contact_2D/
-│   ├── model.py                # Boundary manifold decoder, single-manifold 1D-Ricker J^T J potential, and interior field operator
-│   ├── train.py                # Single-ring evaluation and 3-stage training from scratch
-│   └── contact_solver.py       # Pure-GPU 2-ring sloped buckling & 20-ring 50% cellular compression solver
+│   ├── model.py                # Boundary manifold decoder, single-manifold 1D-Ricker J^T J potential, and interior field operator (531,533 params)
+│   ├── train.py                # Single-ring evaluation and 3-stage D4/Hutchinson-stiffness training from scratch
+│   └── contact_solver.py       # Pure-GPU 2-ring sloped buckling & 20-ring homogeneous square-ring 50% compression solver
 └── Wing_Dynamics_3D/
     ├── model.py                # 3D causal damped-oscillator Duhamel spatiotemporal MIKA shell operator
     └── train.py                # Unsteady wing dynamics evaluation, causality audit, and training
@@ -64,7 +64,7 @@ All `.npz` files are strictly pickle-free (`allow_pickle=False`).
 
 ## Running Evaluation and Training
 
-Every `train*.py` script defaults to `RUN_TRAINING = False` at the top of the file so running the script directly evaluates the pretrained checkpoint and saves a visual preview under `outputs*/prediction_preview.png`. To train a model from scratch, set `RUN_TRAINING = True`; trained checkpoints are written to a local `checkpoints_trained*/` folder.
+Every `train*.py` script defaults to `RUN_TRAINING = False` at the top of the file so running the script directly evaluates the exact pretrained paper checkpoint and saves a visual preview under `outputs*/prediction_preview.png`. To train a model from scratch, set `RUN_TRAINING = True` (which runs a streamlined single-GPU training loop and writes trained checkpoints to a local `checkpoints_trained*/` folder).
 
 ```bash
 # 1. 2D perforated linear frame (Quick Start)
@@ -76,7 +76,7 @@ cd ../Linear_Cube_3D
 python train_fixed.py
 python train_schur.py
 
-# 3. 3D nonlinear half-cylinder shell (fixed support & variable Schur support)
+# 3. 3D nonlinear thick-walled half-cylinder (fixed support & variable Schur support)
 cd ../Nonlinear_Shell_3D
 python train_fixed.py
 python train_schur.py

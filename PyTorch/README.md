@@ -13,7 +13,7 @@ PyTorch/
 │   ├── model.py                # 3D dual-manifold Ricker MIKA compliance nn.Module (362,688 params)
 │   └── train.py                # Pretrained evaluation and training
 ├── Nonlinear_Shell_3D/
-│   ├── model.py                # 3D finite-deformation dual-manifold Ricker MIKA nn.Module (497,155 params)
+│   ├── model.py                # 3D finite-deformation half-cylinder dual-manifold Ricker MIKA nn.Module (497,155 params)
 │   └── train.py                # Pretrained evaluation and training
 ├── Brittle_Fracture_2D/
 │   ├── model.py                # Action-conditioned 2D dual-manifold Ricker damage nn.Module (102,785 params)
@@ -23,7 +23,7 @@ PyTorch/
 │   └── train.py                # Closed-loop trajectory evaluation and training
 ├── Hyperelastic_Contact_2D/
 │   ├── model.py                # Single-ring boundary-energy & interior-field nn.Module (531,533 params)
-│   └── train.py                # Single-ring evaluation and training
+│   └── train.py                # Single-ring forward (u_b, energy, u_full) evaluation and training
 └── Wing_Dynamics_3D/
     ├── model.py                # 3D causal damped-oscillator Duhamel spatiotemporal MIKA nn.Module (598,016 params)
     └── train.py                # Unsteady wing dynamics evaluation, causality audit, and training
@@ -57,7 +57,7 @@ All `.pt` checkpoints are standard `state_dict` files loaded safely with `weight
 
 ## Running Evaluation and Training
 
-By default, `RUN_TRAINING = False` at the top of each `train.py` loads the pretrained `.pt` checkpoint, prints validation/test metrics, and writes `outputs/prediction_preview.png`. Flipping `RUN_TRAINING = True` trains a new model from scratch and saves the best weights to `checkpoints_trained/best_model.pt`.
+By default, `RUN_TRAINING = False` at the top of each `train.py` loads the pretrained `.pt` checkpoint, prints validation/test metrics, and writes `outputs/prediction_preview.png`. Flipping `RUN_TRAINING = True` runs a streamlined single-GPU pure deep-learning training loop from scratch and saves the best weights to `checkpoints_trained/best_model.pt` (for `Hyperelastic_Contact_2D`, 3-stage $D_4$ + Hutchinson tangent-stiffness supervision and multi-ring contact assembly are provided in `../JAX/Hyperelastic_Contact_2D/`).
 
 ```bash
 cd PyTorch/Linear_Frame_2D

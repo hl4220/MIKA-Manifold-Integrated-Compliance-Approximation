@@ -37,15 +37,15 @@ where $\ell$ sets the characteristic interaction length, $\Gamma(\cdot)$ is a pr
 
 ### 1. Static Equilibrium Across Arbitrary Topologies and Moving Supports
 
-On static continuum bodies, MIKA learns dual source–query compliance manifolds directly over unstructured point clouds, mapping concentrated or distributed boundary tractions to full-field displacements across 2D perforated frames, 3D perforated cubes, and 3D hyperelastic shells undergoing finite rotations. When clamped Dirichlet support patches move to new locations at test time, no network retraining is required: enforcing zero-displacement constraints on the learned compliance operator via a single-pass boundary Schur complement directly yields the equilibrium field under arbitrary unseen supports.
+On static continuum bodies, MIKA learns dual source–query compliance manifolds directly over unstructured point clouds, mapping concentrated or distributed boundary tractions to full-field displacements across 2D perforated frames, 3D perforated cubes, and 3D thick-walled hyperelastic half-cylinders undergoing finite rotations. When clamped Dirichlet support patches move to new locations at test time, no network retraining is required: enforcing zero-displacement constraints on the learned compliance operator via a single-pass boundary Schur complement directly yields the equilibrium field under arbitrary unseen supports.
 
 <p align="center">
-  <img src="assets/static_3d_equilibrium.png" alt="3D perforated cube and hyperelastic shell under fixed and moving Schur supports" width="96%">
+  <img src="assets/static_3d_equilibrium.png" alt="3D perforated cube and hyperelastic half-cylinder under fixed and moving Schur supports" width="96%">
 </p>
 
 - **2D perforated linear frame**: [`JAX/Linear_Frame_2D/train.py`](JAX/Linear_Frame_2D/train.py) · [`PyTorch/Linear_Frame_2D/train.py`](PyTorch/Linear_Frame_2D/train.py)
 - **3D perforated cube** *(fixed & moving Schur supports)*: [`JAX/Linear_Cube_3D/train_fixed.py`](JAX/Linear_Cube_3D/train_fixed.py), [`train_schur.py`](JAX/Linear_Cube_3D/train_schur.py) · [`PyTorch/Linear_Cube_3D/train.py`](PyTorch/Linear_Cube_3D/train.py)
-- **3D finite-deformation hyperelastic shell** *(fixed & moving Schur supports)*: [`JAX/Nonlinear_Shell_3D/train_fixed.py`](JAX/Nonlinear_Shell_3D/train_fixed.py), [`train_schur.py`](JAX/Nonlinear_Shell_3D/train_schur.py) · [`PyTorch/Nonlinear_Shell_3D/train.py`](PyTorch/Nonlinear_Shell_3D/train.py)
+- **3D finite-deformation hyperelastic half-cylinder** *(fixed & moving Schur supports)*: [`JAX/Nonlinear_Shell_3D/train_fixed.py`](JAX/Nonlinear_Shell_3D/train_fixed.py), [`train_schur.py`](JAX/Nonlinear_Shell_3D/train_schur.py) · [`PyTorch/Nonlinear_Shell_3D/train.py`](PyTorch/Nonlinear_Shell_3D/train.py)
 
 ---
 
@@ -72,13 +72,13 @@ Training MIKA once on an isolated hyperelastic ring turns a continuum solid into
 </p>
 
 - **Single-ring compliance & energy super-element**: [`JAX/Hyperelastic_Contact_2D/train.py`](JAX/Hyperelastic_Contact_2D/train.py) · [`PyTorch/Hyperelastic_Contact_2D/train.py`](PyTorch/Hyperelastic_Contact_2D/train.py)
-- **Multi-ring GPU contact assembly** *(2-ring & 20-ring)*: [`JAX/Hyperelastic_Contact_2D/contact_solver.py`](JAX/Hyperelastic_Contact_2D/contact_solver.py)
+- **Multi-ring GPU contact assembly** *(2-ring sloped buckling & 20-ring homogeneous square-ring compression)*: [`JAX/Hyperelastic_Contact_2D/contact_solver.py`](JAX/Hyperelastic_Contact_2D/contact_solver.py)
 
 ---
 
 ### 4. Causal Spatiotemporal Structural Dynamics
 
-To model transient wave and vibration phenomena, MIKA combines its spatial compliance manifold kernel with strictly causal damped-oscillator Duhamel temporal convolution kernels. Applied to a 3D swept airliner wing-box comprising upper and lower skins, twin spars, and 16 internal ribs under unsteady aerodynamic pressure fields, the spatiotemporal operator predicts full-field transient bending oscillations and wing-root shell strain concentrations while guaranteeing zero pre-arrival response by construction.
+To model transient wave and vibration phenomena, MIKA combines its spatial compliance manifold kernel with strictly causal damped-oscillator Duhamel temporal convolution kernels. Applied to a 3D swept airliner wing-box comprising upper and lower skins, twin spars, and 16 spanwise ribs under unsteady aerodynamic pressure fields, the spatiotemporal operator predicts full-field transient bending oscillations and wing-root shell strain concentrations while guaranteeing zero pre-arrival response by construction.
 
 <p align="center">
   <img src="assets/wing_dynamics_3d.gif" alt="3D swept wing-box spatiotemporal dynamics" width="760">
@@ -191,7 +191,7 @@ cd PyTorch/Linear_Frame_2D
 python train.py
 ```
 
-Run multi-ring hyperelastic contact assembly (2-ring $18^\circ$ sloped-channel snap-through buckling and 20-ring 50% cellular compression) in JAX:
+Run multi-ring hyperelastic contact assembly (2-ring $18^\circ$ sloped-channel snap-through buckling and 20-ring homogeneous square-ring 50% cellular compression) in JAX:
 
 ```bash
 cd JAX/Hyperelastic_Contact_2D

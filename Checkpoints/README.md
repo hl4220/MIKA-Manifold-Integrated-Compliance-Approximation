@@ -28,3 +28,5 @@ Checkpoints/
     ├── Hyperelastic_Contact_2D.pt      # 11.89 MB (  531,533 params + ring basis)
     └── Wing_Dynamics_3D.pt             #  2.41 MB (  598,016 params)
 ```
+
+> **Note on `Hyperelastic_Contact_2D` (`531,533` params):** Bundles the extended single-ring digital twin (`MIKA 1`) comprising the `14,624`-parameter Stage-1 boundary manifold decoder, `20,523`-parameter Module-1 $\mathbf{J}^T\mathbf{J}$ boundary energy potential, and `496,386`-parameter `(192, 3)` Module-2 interior displacement field operator (compared with `249,218` Module-2 parameters / `284,365` total under the 200-epoch baseline comparison protocol).
