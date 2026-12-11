@@ -52,9 +52,7 @@ Beyond reversible elasticity, MIKA extends naturally to irreversible material ev
 Training MIKA once on an isolated hyperelastic ring turns a continuum solid into a reusable, differentiable compliance-and-energy super-element that predicts both full-field interior deformation and scalar strain energy with exact analytical Gauss–Newton stiffness. Without any multi-body retraining, arbitrary numbers and geometries of rings can be assembled on GPU through boundary contact potentials—capturing asymmetric two-ring snap-through buckling in an $18^\circ$ sloped channel as well as $50\%$ large-deformation cellular crushing of 20 single-shape and 20 mixed-shape (square, circular, and triangular) rings.
 
 <p align="center">
-  <img src="assets/contact_2ring_slope.gif" alt="Two-ring sloped-channel snap-buckling" width="37%">
-  <img src="assets/contact_20ring_single.gif" alt="20-ring single-shape cellular compression" width="29%">
-  <img src="assets/contact_20ring_mixed.gif" alt="20-ring multi-shape cellular compression" width="28%">
+  <img src="assets/contact_multibody_row.gif" alt="Two-ring sloped-channel snap-buckling and 20-ring single-shape and multi-shape cellular compression" width="98%">
 </p>
 
 - **Single-ring compliance & energy super-element**: [`JAX/Hyperelastic_Contact_2D/train.py`](JAX/Hyperelastic_Contact_2D/train.py) · [`PyTorch/Hyperelastic_Contact_2D/train.py`](PyTorch/Hyperelastic_Contact_2D/train.py)
