@@ -4,7 +4,7 @@
 
 # MIKA: Manifold-Integrated Compliance Approximation
 
-**A compliance neural operator for continuum solid mechanics** — learning body-intrinsic compliance manifolds and evaluating nonlocal force-to-response interactions through analytical Ricker-wavelet spectral kernels across arbitrary 2D and 3D geometries.
+**A Compliance Neural Operator for Continuum Solid Mechanics** — learning body-intrinsic compliance manifolds and evaluating nonlocal force-to-response interactions through analytical Ricker-wavelet spectral kernels across arbitrary 2D and 3D geometries.
 
 ## Overview
 
@@ -216,7 +216,7 @@ If you find this code useful in your research, please cite:
 
 ```bibtex
 @article{li2026mika,
-  title   = {A compliance neural operator for continuum solid mechanics},
+  title   = {A Compliance Neural Operator for Continuum Solid Mechanics},
   author  = {Li, Haolin and Cui, Chuanjie and Miao, Yuyang and Bai, Jinshuai and Gu, Yuantong and Chen, Weiqiu},
   year    = {2026}
 }
