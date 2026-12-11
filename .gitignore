@@ -1,0 +1,23 @@
+# Large externally hosted datasets and pretrained weights
+Datasets/*.npz
+Datasets/*.npy
+Checkpoints/JAX/*.npz
+Checkpoints/PyTorch/*.pt
+Checkpoints/PyTorch/*.pth
+
+# Keep folder documentation and directory placeholders tracked
+!Datasets/README.md
+!Checkpoints/README.md
+!Checkpoints/JAX/.gitkeep
+!Checkpoints/PyTorch/.gitkeep
+
+# Local evaluation previews and scratch training outputs
+**/outputs/
+**/outputs_*/
+**/checkpoints_trained/
+**/checkpoints_trained_*/
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.DS_Store
