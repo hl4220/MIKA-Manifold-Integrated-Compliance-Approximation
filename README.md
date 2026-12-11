@@ -54,8 +54,7 @@ On static continuum bodies, MIKA learns dual source–query compliance manifolds
 Beyond reversible elasticity, MIKA extends naturally to irreversible material evolution and path-dependent internal states. Conditioning the compliance manifold charts on biaxial boundary displacements captures abrupt Griffith crack nucleation, curved propagation, and symmetric pitchfork branching in double-edge-notched plates. For history-dependent $J_2$ elastoplasticity, coupling a dual-manifold elastic trial operator with a single-manifold plastic return-and-redistribution operator tracks 20-step closed-loop yielding and plastic-hinge spreading across clamped $\Omega$-arches.
 
 <p align="center">
-  <img src="assets/fracture_evolution.gif" alt="Phase-field brittle fracture evolution" height="265">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/arch_elastoplasticity.gif" alt="Closed-loop Omega-arch elastoplasticity" height="265">
+  <img src="assets/inelastic_evolution_row.gif" alt="Phase-field brittle fracture branching and closed-loop Omega-arch PEEQ elastoplasticity" width="78%">
 </p>
 
 - **2D phase-field brittle fracture**: [`JAX/Brittle_Fracture_2D/train.py`](JAX/Brittle_Fracture_2D/train.py) · [`PyTorch/Brittle_Fracture_2D/train.py`](PyTorch/Brittle_Fracture_2D/train.py)
