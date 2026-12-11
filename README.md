@@ -24,11 +24,7 @@ This repository provides two complementary, self-contained implementations acros
 On static continuum bodies, MIKA learns dual source–query compliance manifolds directly over unstructured point clouds, mapping concentrated or distributed boundary tractions to full-field displacements across 2D perforated frames, 3D perforated cubes, and 3D hyperelastic shells undergoing finite rotations. When clamped Dirichlet support patches move to new locations at test time, no network retraining is required: enforcing zero-displacement constraints on the learned compliance operator via a single-pass boundary Schur complement directly yields the equilibrium field under arbitrary unseen supports.
 
 <p align="center">
-  <img src="assets/static_2d_frame.png" alt="2D perforated linear frame deformation" width="320">
-</p>
-
-<p align="center">
-  <img src="assets/static_3d_equilibrium.png" alt="3D perforated cube and hyperelastic shell under fixed and moving Schur supports" width="840">
+  <img src="assets/static_3d_equilibrium.png" alt="3D perforated cube and hyperelastic shell under fixed and moving Schur supports" width="96%">
 </p>
 
 - **2D perforated linear frame**: [`JAX/Linear_Frame_2D/train.py`](JAX/Linear_Frame_2D/train.py) · [`PyTorch/Linear_Frame_2D/train.py`](PyTorch/Linear_Frame_2D/train.py)
@@ -56,9 +52,9 @@ Beyond reversible elasticity, MIKA extends naturally to irreversible material ev
 Training MIKA once on an isolated hyperelastic ring turns a continuum solid into a reusable, differentiable compliance-and-energy super-element that predicts both full-field interior deformation and scalar strain energy with exact analytical Gauss–Newton stiffness. Without any multi-body retraining, arbitrary numbers and geometries of rings can be assembled on GPU through boundary contact potentials—capturing asymmetric two-ring snap-through buckling in an $18^\circ$ sloped channel as well as $50\%$ large-deformation cellular crushing of 20 single-shape and 20 mixed-shape (square, circular, and triangular) rings.
 
 <p align="center">
-  <img src="assets/contact_2ring_slope.gif" alt="Two-ring sloped-channel snap-buckling" height="265">&nbsp;&nbsp;&nbsp;
-  <img src="assets/contact_20ring_single.gif" alt="20-ring single-shape cellular compression" height="265">&nbsp;&nbsp;&nbsp;
-  <img src="assets/contact_20ring_mixed.gif" alt="20-ring multi-shape cellular compression" height="265">
+  <img src="assets/contact_2ring_slope.gif" alt="Two-ring sloped-channel snap-buckling" width="37%">
+  <img src="assets/contact_20ring_single.gif" alt="20-ring single-shape cellular compression" width="29%">
+  <img src="assets/contact_20ring_mixed.gif" alt="20-ring multi-shape cellular compression" width="28%">
 </p>
 
 - **Single-ring compliance & energy super-element**: [`JAX/Hyperelastic_Contact_2D/train.py`](JAX/Hyperelastic_Contact_2D/train.py) · [`PyTorch/Hyperelastic_Contact_2D/train.py`](PyTorch/Hyperelastic_Contact_2D/train.py)
