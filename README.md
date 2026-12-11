@@ -22,7 +22,7 @@ This repository provides two complementary, self-contained implementations acros
 Instead of passing concatenated nodal coordinates and loads through generic nonlinear layers, MIKA directly approximates the continuum compliance operator that integrates applied actions into structural responses. Source coordinates $x_i^F$ and field query coordinates $x_j^S$ enter continuous coordinate networks while applied forces $\mathbf{F}_i$ pass through a force projection. In compact form, the structural response $\mathbf{u}(x^S)$ at any field point $x^S \in \Omega$ is written as
 
 $$
-\mathbf{u}(x^S) = \Psi_0\left( \sum_{i=1}^{N_F} \Gamma\left( \frac{\| M_S(x^S) - M_F(x_i^F) \|}{\ell} \right) \Phi_0(\mathbf{F}_i) \right)
+\mathbf{u}(x^S) = \Psi_0\left( \sum_{i=1}^{N_F} \Gamma\left( \frac{\lVert M_S(x^S) - M_F(x_i^F) \rVert}{\ell} \right) \Phi_0(\mathbf{F}_i) \right)
 $$
 
 where $\ell$ sets the characteristic interaction length, $\Gamma(\cdot)$ is a prescribed analytical wavelet Green's kernel on the manifold, and $\Phi_0$ and $\Psi_0$ denote linear or nonlinear force and response mappings. Depending on the physical interaction, source and field points map either onto a single shared manifold ($M_F = M_S = M$) defining a symmetric pairwise distance, or onto dual force and structure manifolds ($M_F, M_S$) whose cross-manifold distance lifts zero colocated self-distance to capture support-dependent directional compliance. Because $\Gamma(\cdot)$ has an explicit analytical form, Gauss–Hermite spectral factorization decouples force integration over $x_i^F$ from field evaluation at $x^S$ in $\mathcal{O}(N_F + N_S)$ linear time.
@@ -65,7 +65,7 @@ Beyond reversible elasticity, MIKA extends naturally to irreversible material ev
 
 ### 3. Composable Multi-Body Hyperelastic Contact
 
-Training MIKA once on an isolated hyperelastic ring turns a continuum solid into a reusable, differentiable compliance-and-energy super-element that predicts both full-field interior deformation and scalar strain energy with exact analytical Gauss–Newton stiffness. Without any multi-body retraining, arbitrary numbers and geometries of rings can be assembled on GPU through boundary contact potentials—capturing asymmetric two-ring snap-through buckling in an $18^\circ$ sloped channel as well as $50\%$ large-deformation cellular crushing of 20 single-shape and 20 mixed-shape (square, circular, and triangular) rings.
+Training MIKA once on an isolated hyperelastic ring turns a continuum solid into a reusable, differentiable compliance-and-energy super-element that predicts both full-field interior deformation and scalar strain energy with exact analytical Gauss–Newton stiffness. Without any multi-body retraining, arbitrary numbers and geometries of rings can be assembled on GPU through boundary contact potentials—capturing asymmetric two-ring snap-through buckling in an $18^\circ$ sloped channel as well as 50% large-deformation cellular crushing of 20 single-shape and 20 mixed-shape (square, circular, and triangular) rings.
 
 <p align="center">
   <img src="assets/contact_multibody_row.gif" alt="Two-ring sloped-channel snap-buckling and 20-ring single-shape and multi-shape cellular compression" width="98%">
@@ -191,7 +191,7 @@ cd PyTorch/Linear_Frame_2D
 python train.py
 ```
 
-Run multi-ring hyperelastic contact assembly (2-ring $18^\circ$ sloped-channel snap-through buckling and 20-ring $50\%$ cellular compression) in JAX:
+Run multi-ring hyperelastic contact assembly (2-ring $18^\circ$ sloped-channel snap-through buckling and 20-ring 50% cellular compression) in JAX:
 
 ```bash
 cd JAX/Hyperelastic_Contact_2D
