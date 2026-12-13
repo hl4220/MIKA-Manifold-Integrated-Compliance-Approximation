@@ -137,7 +137,7 @@ The data/checkpoint archive contains:
 - `Checkpoints/JAX`: pretrained `.npz` parameter checkpoints for all nine JAX models.
 - `Checkpoints/PyTorch`: pretrained `.pt` `state_dict` checkpoints for all seven PyTorch models.
 
-After downloading, place the files directly into the pre-created folders (when downloading from Zenodo, extracting `Checkpoints.zip` at the repository root populates `Checkpoints/JAX/` and `Checkpoints/PyTorch/` automatically):
+After downloading, place the files directly into the pre-created folders (when downloading from Zenodo, extracting `Checkpoints.zip` at the repository root populates `Checkpoints/JAX/` and `Checkpoints/PyTorch/` automatically, and running `cat Wing_Dynamics_3D.npz.part* > Datasets/Wing_Dynamics_3D.npz` reassembles the 41.18 GB wing-box dataset; Google Drive hosts the single unsplit file directly):
 
 ```text
 Datasets/
