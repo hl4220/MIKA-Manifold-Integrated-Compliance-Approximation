@@ -1,6 +1,6 @@
 # Pretrained Checkpoints
 
-Place the downloaded pretrained checkpoint files into the `JAX/` and `PyTorch/` subfolders below.
+Place the downloaded pretrained checkpoint files into the `JAX/` and `PyTorch/` subfolders below (if downloading `Checkpoints.zip` from Zenodo, extracting `unzip Checkpoints.zip` at the repository root populates both subfolders automatically).
 
 - All JAX checkpoints (`Checkpoints/JAX/*.npz`) are pickle-free named-key NumPy archives (`allow_pickle=False`).
 - All PyTorch checkpoints (`Checkpoints/PyTorch/*.pt`) are standard PyTorch `state_dict` files loaded with `weights_only=True`.

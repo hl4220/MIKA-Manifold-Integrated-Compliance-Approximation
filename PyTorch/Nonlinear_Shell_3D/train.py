@@ -137,9 +137,9 @@ def plot_prediction_preview(data, case_ids, pred_phys, save_path):
     def_true = xyz + u_true
     def_pred = xyz + u_pred
 
-    mag_true = np.linalg.norm(u_true, axis=-1) * 1e3
-    mag_pred = np.linalg.norm(u_pred, axis=-1) * 1e3
-    mag_err = np.linalg.norm(u_pred - u_true, axis=-1) * 1e3
+    mag_true = np.linalg.norm(u_true, axis=-1)
+    mag_pred = np.linalg.norm(u_pred, axis=-1)
+    mag_err = np.linalg.norm(u_pred - u_true, axis=-1)
     vmax = max(float(mag_true.max()), 1e-6)
 
     fig = plt.figure(figsize=(13, 4.2), dpi=160)

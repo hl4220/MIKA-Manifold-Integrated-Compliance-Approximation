@@ -1,6 +1,6 @@
 # Datasets
 
-Place the downloaded `.npz` dataset archives directly in this folder. Every dataset is packaged as a single, self-contained, pickle-free `.npz` file (`allow_pickle=False`). You only need to download the dataset(s) corresponding to the problem(s) you wish to run.
+Place the downloaded `.npz` dataset archives directly in this folder. Every dataset is packaged as a single, self-contained, pickle-free `.npz` file (`allow_pickle=False`). You only need to download the dataset(s) corresponding to the problem(s) you wish to run (if downloading `Wing_Dynamics_3D.npz` from Zenodo's multi-part archive, reassemble it via `cat Wing_Dynamics_3D.npz.part* > Datasets/Wing_Dynamics_3D.npz`; Google Drive provides the single unsplit file directly).
 
 ## Expected Layout
 

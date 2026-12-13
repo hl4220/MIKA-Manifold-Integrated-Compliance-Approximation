@@ -19,7 +19,7 @@ This repository provides two complementary, self-contained implementations acros
 
 ## Core Compliance Operator
 
-Instead of passing concatenated nodal coordinates and loads through generic nonlinear layers, MIKA directly approximates the continuum compliance operator that integrates applied actions into structural responses. Source coordinates $x_i^F$ and field query coordinates $x_j^S$ enter continuous coordinate networks while applied forces $\mathbf{F}_i$ pass through a force projection. In compact form, the structural response $\mathbf{u}(x^S)$ at any field point $x^S \in \Omega$ is written as
+Instead of passing concatenated nodal coordinates and loads through generic nonlinear layers, MIKA directly approximates the continuum compliance operator that integrates applied actions into structural responses. Source coordinates $x_i^F$ and field coordinates $x_j^S$ enter continuous coordinate networks while applied forces $\mathbf{F}_i$ pass through a force projection. In compact form, the structural response $\mathbf{u}(x^S)$ at any field point $x^S \in \Omega$ is written as
 
 $$
 \mathbf{u}(x^S) = \Psi_0\left( \sum_{i=1}^{N_F} \Gamma\left( \frac{\lVert M_S(x^S) - M_F(x_i^F) \rVert}{\ell} \right) \Phi_0(\mathbf{F}_i) \right)
@@ -37,7 +37,7 @@ where $\ell$ sets the characteristic interaction length, $\Gamma(\cdot)$ is a pr
 
 ### 1. Static Equilibrium Across Arbitrary Topologies and Moving Supports
 
-On static continuum bodies, MIKA learns dual source–query compliance manifolds directly over unstructured point clouds, mapping concentrated or distributed boundary tractions to full-field displacements across 2D perforated frames, 3D perforated cubes, and 3D thick-walled hyperelastic half-cylinders undergoing finite rotations. When clamped Dirichlet support patches move to new locations at test time, no network retraining is required: enforcing zero-displacement constraints on the learned compliance operator via a single-pass boundary Schur complement directly yields the equilibrium field under arbitrary unseen supports.
+On static continuum bodies, MIKA learns dual force–structure compliance manifolds directly over unstructured point clouds, mapping concentrated or distributed boundary tractions to full-field displacements across 2D perforated frames, 3D perforated cubes, and 3D thick-walled hyperelastic half-cylinders undergoing finite rotations. When clamped Dirichlet support patches move to new locations at test time, no network retraining is required: enforcing zero-displacement constraints on the learned compliance operator via a single-pass boundary Schur complement directly yields the equilibrium field under arbitrary unseen supports.
 
 <p align="center">
   <img src="assets/static_3d_equilibrium.png" alt="3D perforated cube and hyperelastic half-cylinder under fixed and moving Schur supports" width="96%">
@@ -174,7 +174,7 @@ tqdm 4.66+
 
 The easiest way to get started is to run the lightweight 2D perforated square-frame problem (`Linear_Frame_2D`).
 
-By default, every `train*.py` script sets `RUN_TRAINING = False`, which loads the pretrained checkpoint from `Checkpoints/`, evaluates validation and test relative $L_2$ errors, and saves a deformed field comparison figure to `outputs/prediction_preview.png`.
+By default, every `train*.py` script sets `RUN_TRAINING = False`, which loads the pretrained checkpoint from `Checkpoints/`, evaluates validation and test relative $L_2$ errors, and saves a deformed field comparison figure to `outputs*/prediction_preview.png`.
 
 Run in JAX:
 
@@ -203,7 +203,7 @@ To train any model from scratch instead of evaluating the pretrained checkpoint,
 RUN_TRAINING = True
 ```
 
-Newly trained weights are written to a local `checkpoints_trained/` folder inside the problem directory so downloaded files in `Checkpoints/` are never overwritten.
+Newly trained weights are written to a local `checkpoints_trained*/` folder inside the problem directory so downloaded files in `Checkpoints/` are never overwritten.
 
 ## Authors
 
