@@ -2,22 +2,28 @@
   "title": "MIKA: Manifold-Integrated Compliance Approximation",
   "creators": [
     {
-      "name": "Li, Haolin"
+      "name": "Li, Haolin",
+      "affiliation": "Zhejiang University; Imperial College London"
     },
     {
-      "name": "Cui, Chuanjie"
+      "name": "Cui, Chuanjie",
+      "affiliation": "University of Oxford"
     },
     {
-      "name": "Miao, Yuyang"
+      "name": "Miao, Yuyang",
+      "affiliation": "Tsinghua University; Imperial College London"
     },
     {
-      "name": "Bai, Jinshuai"
+      "name": "Bai, Jinshuai",
+      "affiliation": "Tsinghua University"
     },
     {
-      "name": "Gu, Yuantong"
+      "name": "Gu, Yuantong",
+      "affiliation": "Queensland University of Technology"
     },
     {
-      "name": "Chen, Weiqiu"
+      "name": "Chen, Weiqiu",
+      "affiliation": "Zhejiang University"
     }
   ],
   "description": "Official JAX and PyTorch implementations of Manifold-integrated Compliance Approximation (MIKA), a compliance neural operator for continuum solid mechanics across linear elasticity, finite-deformation hyperelastic solids, brittle fracture, elastoplasticity, multi-body hyperelastic contact, and causal spatiotemporal wing-box dynamics.",

@@ -125,11 +125,11 @@ Pretrained checkpoints and packed `.npz` datasets are not included directly in t
 
 They can be downloaded from Google Drive:
 
-`[Google Drive link to be inserted upon release]`
+[https://drive.google.com/drive/folders/1K7LmHOIRxnIJukWOl29nOWY85ZhDcEje?usp=sharing](https://drive.google.com/drive/folders/1K7LmHOIRxnIJukWOl29nOWY85ZhDcEje?usp=sharing)
 
 They are also archived on Zenodo:
 
-`[Zenodo DOI link to be inserted upon release]`
+[https://doi.org/10.5281/zenodo.25141499](https://doi.org/10.5281/zenodo.25141499)
 
 The data/checkpoint archive contains:
 
@@ -137,7 +137,7 @@ The data/checkpoint archive contains:
 - `Checkpoints/JAX`: pretrained `.npz` parameter checkpoints for all nine JAX models.
 - `Checkpoints/PyTorch`: pretrained `.pt` `state_dict` checkpoints for all seven PyTorch models.
 
-After downloading, place the files directly into the pre-created folders:
+After downloading, place the files directly into the pre-created folders (when downloading from Zenodo, extracting `Checkpoints.zip` at the repository root populates `Checkpoints/JAX/` and `Checkpoints/PyTorch/` automatically):
 
 ```text
 Datasets/
